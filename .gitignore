@@ -1,0 +1,28 @@
+# Environment and sensitive configuration
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE and editor
+.vscode/
+.idea/
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+
+# PHP dependencies (if added in the future)
+/vendor/
+
+# Database backups
+*.sql.bak
+*.dump
+
+# Local database configuration
+/config/database.php

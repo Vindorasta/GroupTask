@@ -1,0 +1,225 @@
+
+/* ========================================
+   GROUPTASK - GLOBAL STYLES
+======================================== */
+
+:root {
+    --color-emerald: #047857;
+    --color-green: #10B981;
+    --color-dark: #0F172A;
+    --color-light: #F1F5F9;
+    --color-white: #FFFFFF;
+    --color-text: #64748B;
+
+    --radius-card: 16px;
+    --shadow-card: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+
+/* ========================================
+   GLOBAL
+======================================== */
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--color-dark);
+    background-color: var(--color-light);
+}
+
+a {
+    text-decoration: none;
+}
+
+.btn-success {
+    background-color: var(--color-emerald);
+    border-color: var(--color-emerald);
+}
+
+.btn-success:hover {
+    background-color: #065F46;
+    border-color: #065F46;
+}
+
+/* ========================================
+   NAVBAR
+======================================== */
+
+.navbar {
+    min-height: 72px;
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    color: var(--color-dark);
+}
+
+/* ========================================
+   HERO SECTION
+======================================== */
+
+.hero-section {
+    padding: 100px 0 90px;
+    background: linear-gradient(135deg, #FFFFFF, #ECFDF5);
+}
+
+.hero-title {
+    max-width: 750px;
+    margin: 20px auto;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: var(--color-dark);
+}
+
+.hero-description {
+    max-width: 620px;
+    margin: 0 auto;
+    color: var(--color-text);
+    line-height: 1.8;
+}
+
+/* ========================================
+   PROJECT FORM
+======================================== */
+
+.project-section {
+    padding: 80px 0;
+}
+
+.section-heading {
+    margin-bottom: 40px;
+}
+
+.section-label {
+    color: var(--color-emerald);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    margin: 12px 0;
+    font-weight: 800;
+}
+
+.section-heading p {
+    color: var(--color-text);
+}
+
+.project-card {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 35px;
+    background-color: var(--color-white);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+.form-control,
+.input-group-text {
+    min-height: 44px;
+}
+
+.form-control:focus {
+    border-color: var(--color-green);
+    box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.15);
+}
+
+.submit-section {
+    padding-top: 10px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 576px) {
+    .hero-section {
+        padding: 70px 0;
+    }
+
+    .project-section {
+        padding: 55px 0;
+    }
+
+    .project-card {
+        padding: 22px 18px;
+    }
+}
+
+
+/* ========================================
+   RESULT PAGE
+======================================== */
+
+.result-section {
+    min-height: calc(100vh - 72px);
+    background: linear-gradient(180deg, #F1F5F9 0%, #FFFFFF 100%);
+}
+
+.result-section h1 {
+    color: var(--color-dark);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.result-summary {
+    max-width: 850px;
+    margin: 0 auto;
+    border-radius: var(--radius-card);
+}
+
+.summary-item {
+    padding: 18px;
+    background-color: #F8FAFC;
+    border-radius: 12px;
+}
+
+.summary-item h3 {
+    margin-top: 6px;
+    color: var(--color-emerald);
+    font-size: 2rem;
+}
+
+.result-section > .container > h2 {
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.assignment-card {
+    border-radius: var(--radius-card);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.assignment-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09) !important;
+}
+
+.assignment-card .list-group-item {
+    color: var(--color-text);
+    background: transparent;
+    border-color: #E2E8F0;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.assignment-card .list-group-item:last-child {
+    border-bottom: 0;
+}
+
+/* ========================================
+   RESULT PAGE - RESPONSIVE
+======================================== */
+
+@media (max-width: 576px) {
+    .result-section {
+        padding-top: 35px !important;
+    }
+
+    .result-summary .card-body {
+        padding: 20px !important;
+    }
+
+    .assignment-card .card-body {
+        padding: 20px !important;
+    }
+}
