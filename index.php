@@ -22,17 +22,25 @@
 <body>
 
 <!-- Navbar -->
+
 <nav class="navbar navbar-expand-lg bg-white border-bottom">
     <div class="container">
         <a class="navbar-brand fw-bold" href="index.php">
             <span class="text-success">Group</span>Task
         </a>
 
-        <span class="navbar-text text-secondary">
-            Smart Task Distribution
-        </span>
+        <div class="d-flex align-items-center gap-3">
+            <span class="navbar-text text-secondary d-none d-md-inline">
+                Smart Task Distribution
+            </span>
+
+            <a href="history.php" class="btn btn-outline-success btn-sm">
+                Riwayat Proyek
+            </a>
+        </div>
     </div>
 </nav>
+
 
 <!-- Hero Section -->
 <section class="hero-section">
