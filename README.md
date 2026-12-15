@@ -101,34 +101,42 @@ Pengujian fungsional mencakup:
 
 ### Boundary Value Analysis (BVA)
 
-Pengujian BVA dilakukan pada batas jumlah anggota dan jumlah tugas.
+Pengujian Boundary Value Analysis dilakukan untuk memeriksa validasi batas jumlah anggota dalam satu proyek.
 
-**Pengujian jumlah anggota**
+**Aturan batas:**
+- Jumlah anggota minimum: 1 orang.
+- Jumlah anggota maksimum: 20 orang.
+- Nilai pengujian berfokus pada batas maksimum, yaitu 20 anggota.
 
-| Jumlah | Expected Result | Hasil |
-|---:|---|---|
-| 0 | REJECT | PASS |
-| 1 | ACCEPT | PASS |
-| 2 | ACCEPT | PASS |
-| 19 | ACCEPT | PASS |
-| 20 | ACCEPT | PASS |
-| 21 | REJECT | PASS |
+**Pengujian BVA melalui antarmuka aplikasi (UI)**
 
-**Pengujian jumlah tugas**
+Pengujian dilakukan dengan memasukkan jumlah anggota melalui formulir aplikasi. Isian tugas dibuat tetap sama, yaitu satu tugas bernama `Pengujian sistem`.
 
-| Jumlah | Expected Result | Hasil |
-|---:|---|---|
-| 0 | REJECT | PASS |
-| 1 | ACCEPT | PASS |
-| 2 | ACCEPT | PASS |
-| 99 | ACCEPT | PASS |
-| 100 | ACCEPT | PASS |
-| 101 | REJECT | PASS |
+| Test Case | Jumlah Anggota | Expected Result | Actual Result | Status |
+|---|---:|---|---|---|
+| BVA-01 | 19 | ACCEPT | ACCEPT | PASS |
+| BVA-02 | 20 | ACCEPT | ACCEPT | PASS |
+| BVA-03 | 21 | REJECT | REJECT | PASS |
 
-**Rekapitulasi BVA:**
-- Total test case: 12.
-- Total PASS: 12.
-- Total FAIL: 0.
+Pada pengujian 21 anggota, satu input tambahan dimasukkan melalui Chrome DevTools untuk menguji validasi backend di luar pembatasan tombol tambah anggota pada frontend.
+
+**Bukti pengujian UI:**
+- `Bukti_UTS/13-bva-19-anggota.png`
+- `Bukti_UTS/14-bva-20-anggota.png`
+- `Bukti_UTS/15-bva-21-anggota.png`
+
+**Pengujian tambahan melalui CLI**
+
+Selain pengujian UI, dilakukan pengujian tambahan terhadap batas jumlah anggota dan jumlah tugas menggunakan skrip pengujian PHP.
+
+| Jenis Pengujian | Nilai yang Diuji | Total PASS | Total FAIL |
+|---|---|---:|---:|
+| Jumlah anggota | 0, 1, 2, 19, 20, 21 | 6 | 0 |
+| Jumlah tugas | 0, 1, 2, 99, 100, 101 | 6 | 0 |
+
+**Kesimpulan BVA:**
+
+Ketiga kasus pengujian batas maksimum jumlah anggota melalui antarmuka aplikasi menghasilkan keluaran sesuai harapan. Pengujian tambahan melalui CLI juga menunjukkan bahwa validasi batas jumlah anggota dan tugas berjalan sesuai aturan yang ditetapkan.
 
 ## Deployment
 
