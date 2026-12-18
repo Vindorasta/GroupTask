@@ -1,8 +1,17 @@
-
 <?php
 
 function distributeTasks($members, $tasks)
 {
+        // Menangani kondisi ketika tidak ada anggota.
+    if (empty($members)) {
+        if (empty($tasks)) {
+            return [];
+        }
+
+        throw new InvalidArgumentException(
+            'Tidak dapat membagikan tugas tanpa anggota.'
+        );
+    }
     // Menyiapkan daftar anggota dan jumlah tugas
     $assignments = [];
 
